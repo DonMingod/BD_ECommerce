@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Detalles del Pedido</h2>
+<mat-dialog-content>
+  <p><strong>Order ID:</strong> {{ data.orderId }}</p>
+
+  <p><strong>Método de pago:</strong> {{ data.metodo }}</p>
+  
+  <p><strong>Monto:</strong> {{ data.monto | currency }}</p>
+
+  <p><strong>Estado:</strong> <strong [ngStyle]="{
+    'color': data.status === 'PENDIENTE' ? 'gray' :
+             data.status === 'PROCESANDO' ? 'blue' :
+             data.status === 'ENVIADO' ? 'orange' :
+             'green'}">{{ data.status }}</strong></p>
+  <p><strong>Fecha:</strong> {{ data.fecha | date: 'short' }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="descargarDetalles(data.orderId, data.userId)" [disabled]="loading">
+    {{ loading ? 'Descargando...' : 'Descargar Detalle de Pedido' }}
+  </button>
+  <button mat-button mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>
+
+
